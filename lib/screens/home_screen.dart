@@ -34,7 +34,26 @@ class _HomeScreenState extends State<HomeScreen> {
           }
 
           if (provider.expenses.isEmpty) {
-            return const Center(child: Text("No expenses added"));
+            return Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: const [
+                Icon(
+                  Icons.account_balance_wallet,
+                  size: 80,
+                  color: Colors.grey,
+                ),
+                SizedBox(height: 12),
+                Text(
+                  "No expenses yet",
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
+                ),
+                SizedBox(height: 4),
+                Text(
+                  "Tap + to add your first expense",
+                  style: TextStyle(color: Colors.grey),
+                ),
+              ],
+            );
           }
 
           if (provider.errorMessage != null) {
